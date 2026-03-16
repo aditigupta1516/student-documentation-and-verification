@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduPro · interactive tools & animations</title>
+    <!-- Font Awesome 6 (free) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(145deg, #f0f4ff 0%, #e6ecfe 100%);
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+            transition: background 0.5s ease;
+        }
+
+        /* ===== ANIMATIONS ===== */
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-12px); }
+            100% { transform: translateY(0px); }
+        }
+
+        @keyframes slideInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeScale {
+            0% { opacity: 0; transform: scale(0.95); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+            20%, 40%, 60%, 80% { transform: translateX(5px); }
+        }
+
+        .animate-float {
+            animation: float 5s ease-in-out infinite;
+        }
+        
+        .shake {
+            animation: shake 0.5s ease;
+        }
+
+        /* ===== NAVBAR / LANDING ===== */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem 5%;
+            background: rgba(255, 255, 255, 0.9);
+            box-shadow: 0 8px 20px -8px rgba(0,20,50,0.15);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid rgba(45, 78, 208, 0.1);
+        }
+
+        .logo {
+            font-weight: 700;
+            font-size: 1.9rem;
+            letter-spacing: -0.02em;
+            background: linear-gradient(130deg, #1f2b4d, #3a4f8c);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            transition: 0.3s;
+            cursor: default;
+        }
+        .logo i {
+            color: #2d4ed0;
+            margin-right: 6px;
+            font-size: 2rem;
+            background: none;
+            -webkit-background-clip: unset;
+            background-clip: unset;
+            color: #2d4ed0;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #1e2b45;
+            font-weight: 500;
+            transition: 0.2s;
+            position: relative;
+        }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0%;
+            height: 2px;
+            background: #2d4ed0;
+            transition: 0.25s;
+        }
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1.5px solid #2d4ed0;
+            color: #2d4ed0;
+            border-radius: 60px;
+            padding: 0.6rem 1.8rem;
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .btn-outline:hover {
+            background: #2d4ed0;
+            color: white;
+            transform: scale(1.05);
+            box-shadow: 0 12px 24px -10px #2d4ed0;
+        }
+
+        .btn-primary {
+            background: #2d4ed0;
+            border: none;
+            color: white;
+            border-radius: 60px;
+            padding: 0.7rem 2.2rem;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.2s;
+            box-shadow: 0 8px 18px -6px #1e3bb0;
+        }
+        .btn-primary:hover {
+            background: #1f3bb0;
+            transform: translateY(-3px);
+            box-shadow: 0 18px 28px -8px #1f3bb0;
+        }
+
+        /* HERO SECTION */
+        .hero {
+            display: flex;
+            flex: 1;
+            align-items: center;
+            justify-content: space-between;
+            padding: 2rem 7%;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .hero-content {
+            flex: 1 1 400px;
+            animation: slideInUp 0.8s ease-out;
+        }
+        .hero-content h1 {
+            font-size: 3.2rem;
+            font-weight: 700;
+            line-height: 1.2;
+            background: linear-gradient(135deg, #121f3f, #2d4ed0);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 1.2rem;
+        }
+        .hero-content p {
+            font-size: 1.2rem;
+            color: #2c3e66;
+            margin-bottom: 2.5rem;
+            opacity: 0.9;
+        }
+        .cta-buttons {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .hero-image {
+            flex: 1 1 300px;
+            display: flex;
+            justify-content: center;
+            animation: float 6s infinite;
+        }
+        .hero-image img {
+            max-width: 100%;
+            width: 400px;
+            filter: drop-shadow(0 20px 25px -5px rgba(0,20,100,0.2));
+            border-radius: 30px;
+            transition: 0.4s;
+        }
+        .hero-image img:hover {
+            transform: scale(1.02) rotate(1deg);
+        }
+
+        /* interactive cards */
+        .features {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            padding: 2.5rem 7%;
+            flex-wrap: wrap;
+            background: rgba(255, 255, 255, 0.5);
+            margin: 2rem 5% 3rem;
+            border-radius: 60px;
+            box-shadow: 0 25px 45px -20px #1e2f60;
+            border: 1px solid rgba(255, 255, 255, 0.8);
+        }
+        .card {
+            background: white;
+            padding: 1.8rem 1.5rem;
+            border-radius: 32px;
+            width: 200px;
+            text-align: center;
+            transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            cursor: pointer;
+            box-shadow: 0 12px 22px -10px #a0b4e0;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+        .card:hover {
+            transform: translateY(-15px) scale(1.03);
+            box-shadow: 0 30px 35px -12px #2d4ed0;
+        }
+        .card i {
+            font-size: 2.8rem;
+            color: #2d4ed0;
+            margin-bottom: 1rem;
+        }
+        .card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 0.4rem;
+            color: #1e2b45;
+        }
+        .card p {
+            color: #4a5b85;
+        }
+
+        /* ===== MODAL STYLES ===== */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; 
+            left: 0; 
+            width: 100%; 
+            height: 100%;
+            background: rgba(10, 20, 40, 0.7);
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            animation: fadeScale 0.2s ease;
+        }
+
+        .modal-card {
+            background: white;
+            width: 90%;
+            max-width: 440px;
+            padding: 2.5rem 2rem;
+            border-radius: 48px;
+            box-shadow: 0 40px 70px -10px #09143b;
+            position: relative;
+            transform: scale(1);
+            transition: 0.3s;
+            border: 1px solid rgba(45, 78, 208, 0.2);
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        .modal-card h2 {
+            font-size: 2.2rem;
+            font-weight: 600;
+            margin-bottom: 1.8rem;
+            color: #10203b;
+        }
+
+        .input-group {
+            margin-bottom: 1.2rem;
+            position: relative;
+        }
+        .input-group i {
+            position: absolute;
+            left: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #5b6fa8;
+            font-size: 1.2rem;
+        }
+        .modal input {
+            width: 100%;
+            padding: 1rem 1rem 1rem 3rem;
+            border: 1.5px solid #dbe1f0;
+            border-radius: 50px;
+            font-size: 1rem;
+            outline: none;
+            transition: 0.2s;
+            background: white;
+        }
+        .modal input:focus {
+            border-color: #2d4ed0;
+            box-shadow: 0 0 0 4px rgba(45,78,208,0.1);
+        }
+        .modal input.error {
+            border-color: #e53e3e;
+            animation: shake 0.5s ease;
+        }
+
+        .password-strength {
+            height: 4px;
+            margin-top: 8px;
+            border-radius: 2px;
+            background: #e2e8f0;
+            overflow: hidden;
+        }
+        .strength-bar {
+            height: 100%;
+            width: 0%;
+            transition: width 0.3s, background 0.3s;
+        }
+        .strength-text {
+            font-size: 0.8rem;
+            margin-top: 4px;
+            color: #718096;
+        }
+
+        .modal-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 1.5rem;
+        }
+        .btn-modal {
+            background: #2d4ed0;
+            color: white;
+            border: none;
+            border-radius: 60px;
+            padding: 0.9rem 2.4rem;
+            font-weight: 600;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: 0.2s;
+            box-shadow: 0 8px 16px -6px #2d4ed0;
+        }
+        .btn-modal:hover {
+            background: #1a32a0;
+            transform: scale(1.02);
+        }
+        .btn-modal:disabled {
+            background: #a0aec0;
+            cursor: not-allowed;
+            transform: none;
+        }
+        .close {
+            position: absolute;
+            top: 20px; 
+            right: 24px;
+            font-size: 2rem;
+            cursor: pointer;
+            color: #4f5f8a;
+            transition: 0.2s;
+            line-height: 1;
+        }
+        .close:hover {
+            color: #d11a2a;
+            transform: rotate(90deg);
+        }
+
+        .forgot-link {
+            color: #2d4ed0;
+            cursor: pointer;
+            font-weight: 500;
+            text-decoration: none;
+        }
+        .forgot-link:hover {
+            text-decoration: underline;
+        }
+
+        .switch-action {
+            text-align: center;
+            margin-top: 1.5rem;
+            font-size: 0.95rem;
+        }
+        .switch-action span {
+            color: #2d4ed0;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: underline;
+        }
+
+        .back-to-login {
+            text-align: center;
+            margin-top: 1rem;
+            font-size: 0.95rem;
+        }
+        .back-to-login span {
+            color: #2d4ed0;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        /* ===== CUSTOM POPUP ===== */
+        #popup {
+            display: none;
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: white;
+            padding: 1rem 2rem 1rem 1.5rem;
+            border-radius: 80px;
+            box-shadow: 0 25px 40px -12px #0c142f;
+            z-index: 2000;
+            align-items: center;
+            gap: 1rem;
+            border-left: 8px solid #2d4ed0;
+            animation: slideInUp 0.3s;
+            border: 1px solid rgba(45, 78, 208, 0.2);
+        }
+        #popup i {
+            font-size: 2rem;
+            color: #2d4ed0;
+        }
+        #popupMessage {
+            font-weight: 500;
+            font-size: 1.2rem;
+            color: #1b2645;
+        }
+        .close-popup {
+            background: none;
+            border: none;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: #7f8aa8;
+            transition: 0.2s;
+            margin-left: 12px;
+            line-height: 1;
+        }
+        .close-popup:hover {
+            color: #e53935;
+            transform: scale(1.3);
+        }
+
+        /* interactive tool */
+        .interactive-tool {
+            display: flex;
+            justify-content: center;
+            margin: 2rem auto 1rem;
+        }
+        .color-changer {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 60px;
+            padding: 0.8rem 2rem;
+            display: inline-flex;
+            gap: 1.5rem;
+            align-items: center;
+            box-shadow: 0 6px 20px -8px #2d4ed0;
+            border: 1px solid rgba(45, 78, 208, 0.2);
+        }
+        .color-changer span {
+            font-weight: 500;
+        }
+        .color-btn {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            border: 3px solid white;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        .color-btn:hover {
+            transform: scale(1.2) rotate(10deg);
+            box-shadow: 0 8px 15px rgba(45, 78, 208, 0.3);
+        }
+
+        footer {
+            text-align: center; 
+            padding: 2rem; 
+            color: #4a5a85;
+        }
+
+        /* User database styles */
+        .saved-credentials {
+            margin-top: 1rem;
+            padding: 1rem;
+            background: #f7fafc;
+            border-radius: 30px;
+            font-size: 0.9rem;
+        }
+        .saved-credentials h4 {
+            color: #2d3748;
+            margin-bottom: 0.5rem;
+        }
+        .credential-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.3rem 0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        .credential-item:last-child {
+            border-bottom: none;
+        }
+        .use-credential {
+            color: #2d4ed0;
+            cursor: pointer;
+            font-size: 0.8rem;
+        }
+        .use-credential:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVIGATION (professional landing) -->
+    <nav class="navbar">
+        <div class="logo"><i class="fas fa-graduation-cap"></i> EduPro</div>
+        <div class="nav-links">
+            <a href="#">Home</a>
+            <a href="#">Courses</a>
+            <a href="#">About</a>
+            <a href="#">Contact</a>
+            <button class="btn-outline" id="loginBtn"><i class="fas fa-user"></i> Log in</button>
+            <button class="btn-primary" id="startBtn">Get started</button>
+        </div>
+    </nav>
+
+    <!-- HERO section with interactive cards -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Learn today,<br>lead tomorrow</h1>
+            <p>Interactive courses, real‑time tools & next‑gen UI. Join the future of education.</p>
+            <div class="cta-buttons">
+                <button class="btn-primary" id="heroStartBtn"><i class="fas fa-rocket"></i> Start free</button>
+                <button class="btn-outline" id="exploreBtn"><i class="fas fa-compass"></i> Explore</button>
+            </div>
+        </div>
+        <div class="hero-image">
+            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'%3E%3Ccircle cx='200' cy='200' r='180' fill='%232d4ed0' opacity='0.1'/%3E%3Cpath d='M150 130 L250 130 L280 200 L250 270 L150 270 L120 200 Z' fill='%232d4ed0' opacity='0.2'/%3E%3Ccircle cx='200' cy='200' r='40' fill='%232d4ed0' opacity='0.4'/%3E%3Ctext x='140' y='220' font-family='Arial' font-size='50' fill='%232d4ed0'%3E📚%3C/text%3E%3C/svg%3E" alt="3D book illustration">
+        </div>
+    </section>
+
+    <!-- interactive feature cards (click them) -->
+    <div class="features">
+        <div class="card" id="card1">
+            <i class="fas fa-video"></i>
+            <h3>200+</h3>
+            <p>interactive lessons</p>
+        </div>
+        <div class="card" id="card2">
+            <i class="fas fa-users"></i>
+            <h3>12k</h3>
+            <p>active learners</p>
+        </div>
+        <div class="card" id="card3">
+            <i class="fas fa-clock"></i>
+            <h3>24/7</h3>
+            <p>support & tools</p>
+        </div>
+    </div>
+
+    <!-- interactive tool: background color changer -->
+    <div class="interactive-tool">
+        <div class="color-changer">
+            <span><i class="fas fa-palette"></i> mood: </span>
+            <div class="color-btn" style="background:#f0f4ff;" onclick="changeBg('#f0f4ff')"></div>
+            <div class="color-btn" style="background:#e2e9ff;" onclick="changeBg('#e2e9ff')"></div>
+            <div class="color-btn" style="background:#ffe6ea;" onclick="changeBg('#ffe6ea')"></div>
+            <div class="color-btn" style="background:#deedf0;" onclick="changeBg('#deedf0')"></div>
+        </div>
+    </div>
+
+    <!-- LOGIN MODAL (enhanced) -->
+    <div id="loginModal" class="modal">
+        <div class="modal-card" id="modalContent">
+            <!-- Dynamic content will be loaded here -->
+        </div>
+    </div>
+
+    <!-- CUSTOM POPUP (interactive) -->
+    <div id="popup">
+        <i class="fas fa-circle-check"></i>
+        <span id="popupMessage">message</span>
+        <button class="close-popup" onclick="closePopup()"><i class="fas fa-times"></i></button>
+    </div>
+
+    <script>
+        // ===== USER DATABASE =====
+        let users = JSON.parse(localStorage.getItem('users')) || [
+            { email: 'student@test.com', password: '1234', name: 'Test Student' },
+            { email: 'admin@edupro.com', password: 'admin123', name: 'Admin User' }
+        ];
+
+        let currentUser = null;
+
+        // Save users to localStorage
+        function saveUsers() {
+            localStorage.setItem('users', JSON.stringify(users));
+        }
+
+        // ===== MODAL MANAGEMENT =====
+        const modal = document.getElementById("loginModal");
+        const modalContent = document.getElementById("modalContent");
+        const loginBtn = document.getElementById("loginBtn");
+        const startBtn = document.getElementById("startBtn");
+        const heroStartBtn = document.getElementById("heroStartBtn");
+        const exploreBtn = document.getElementById("exploreBtn");
+        const popup = document.getElementById("popup");
+        const popupMessage = document.getElementById("popupMessage");
+
+        // ===== SHOW DIFFERENT MODAL VIEWS =====
+        function showLoginModal() {
+            modalContent.innerHTML = `
+                <span class="close" id="closeModalBtn">&times;</span>
+                <h2>Welcome back</h2>
+                <div class="input-group">
+                    <i class="fas fa-envelope"></i>
+                    <input type="email" id="loginEmail" placeholder="Email" value="student@test.com">
+                </div>
+                <div class="input-group">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" id="loginPassword" placeholder="Password" value="1234">
+                </div>
+                <div class="modal-actions">
+                    <button class="btn-modal" id="loginSubmitBtn">Log in</button>
+                    <span class="forgot-link" onclick="showForgotModal()">Forgot?</span>
+                </div>
+                <div class="switch-action">
+                    New here? <span onclick="showRegisterModal()">Create account</span>
+                </div>
+                ${users.length > 0 ? `
+                <div class="saved-credentials">
+                    <h4>📋 Saved credentials:</h4>
+                    ${users.map(user => `
+                        <div class="credential-item">
+                            <span>${user.email}</span>
+                            <span class="use-credential" onclick="fillLogin('${user.email}', '${user.password}')">Use</span>
+                        </div>
+                    `).join('')}
+                </div>
+                ` : ''}
+            `;
+            
+            modal.style.display = "flex";
+            
+            // Add event listeners
+            document.getElementById("closeModalBtn").onclick = () => modal.style.display = "none";
+            document.getElementById("loginSubmitBtn").onclick = handleLogin;
+        }
+
+        function showRegisterModal() {
+            modalContent.innerHTML = `
+                <span class="close" id="closeModalBtn">&times;</span>
+                <h2>Join EduPro</h2>
+                <div class="input-group">
+                    <i class="fas fa-user"></i>
+                    <input type="text" id="regName" placeholder="Full name">
+                </div>
+                <div class="input-group">
+                    <i class="fas fa-envelope"></i>
+                    <input type="email" id="regEmail" placeholder="Email">
+                </div>
+                <div class="input-group">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" id="regPassword" placeholder="Password" onkeyup="checkPasswordStrength(this.value)">
+                </div>
+                <div class="password-strength">
+                    <div class="strength-bar" id="strengthBar"></div>
+                </div>
+                <div class="strength-text" id="strengthText">Enter a password</div>
+                
+                <div class="input-group">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" id="regConfirmPassword" placeholder="Confirm password">
+                </div>
+                
+                <div class="modal-actions">
+                    <button class="btn-modal" id="registerSubmitBtn">Sign up</button>
+                </div>
+                <div class="switch-action">
+                    Already have an account? <span onclick="showLoginModal()">Log in</span>
+                </div>
+                <!-- Added guest access link -->
+                <div style="text-align: center; margin-top: 1rem; padding-top: 1rem; border-top: 1px solid #e2e8f0;">
+                    <span style="color: #718096;">Or </span>
+                    <span onclick="window.location.href='verify.html'" style="color: #2d4ed0; font-weight: 600; cursor: pointer;">
+                        continue as guest <i class="fas fa-arrow-right"></i>
+                    </span>
+                </div>
+            `;
+            
+            document.getElementById("closeModalBtn").onclick = () => modal.style.display = "none";
+            document.getElementById("registerSubmitBtn").onclick = handleRegister;
+        }
+
+        function showForgotModal() {
+            modalContent.innerHTML = `
+                <span class="close" id="closeModalBtn">&times;</span>
+                <h2>Reset password</h2>
+                <div class="input-group">
+                    <i class="fas fa-envelope"></i>
+                    <input type="email" id="resetEmail" placeholder="Enter your email">
+                </div>
+                <div class="modal-actions">
+                    <button class="btn-modal" id="resetSubmitBtn">Send reset link</button>
+                </div>
+                <div class="back-to-login">
+                    <span onclick="showLoginModal()">← Back to login</span>
+                </div>
+            `;
+            
+            document.getElementById("closeModalBtn").onclick = () => modal.style.display = "none";
+            document.getElementById("resetSubmitBtn").onclick = handleForgotPassword;
+        }
+
+        // ===== PASSWORD STRENGTH CHECKER =====
+        function checkPasswordStrength(password) {
+            const strengthBar = document.getElementById('strengthBar');
+            const strengthText = document.getElementById('strengthText');
+            
+            let strength = 0;
+            if (password.length >= 8) strength++;
+            if (password.match(/[a-z]/)) strength++;
+            if (password.match(/[A-Z]/)) strength++;
+            if (password.match(/[0-9]/)) strength++;
+            if (password.match(/[^a-zA-Z0-9]/)) strength++;
+            
+            const strengths = ['Very weak', 'Weak', 'Fair', 'Good', 'Strong'];
+            const colors = ['#e53e3e', '#ed8936', '#ecc94b', '#48bb78', '#38a169'];
+            
+            strengthBar.style.width = (strength * 20) + '%';
+            strengthBar.style.background = colors[strength] || '#e53e3e';
+            strengthText.textContent = strengths[strength] || 'Very weak';
+        }
+
+        // ===== HANDLE REGISTRATION =====
+        function handleRegister() {
+            const name = document.getElementById('regName').value;
+            const email = document.getElementById('regEmail').value;
+            const password = document.getElementById('regPassword').value;
+            const confirmPass = document.getElementById('regConfirmPassword').value;
+            
+            // Validation
+            if (!name || !email || !password || !confirmPass) {
+                showPopup("⚠️ Please fill all fields");
+                return;
+            }
+            
+            if (password !== confirmPass) {
+                showPopup("❌ Passwords don't match");
+                return;
+            }
+            
+            if (password.length < 6) {
+                showPopup("❌ Password must be at least 6 characters");
+                return;
+            }
+            
+            // Check if user exists
+            if (users.find(u => u.email === email)) {
+                showPopup("❌ Email already registered");
+                return;
+            }
+            
+            // Add new user
+            users.push({ email, password, name });
+            saveUsers();
+            
+            showPopup("✅ Registration successful! You can now login");
+            setTimeout(() => showLoginModal(), 1500);
+        }
+
+        // ===== HANDLE LOGIN =====
+        function handleLogin() {
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            
+            if (!email || !password) {
+                showPopup("⚠️ Please fill all fields");
+                return;
+            }
+            
+            const user = users.find(u => u.email === email && u.password === password);
+            
+            if (user) {
+                currentUser = user;
+                modal.style.display = "none";
+                showPopup(`✅ Welcome back, ${user.name}!`);
+                updateUIForLoggedInUser(user);
+            } else {
+                showPopup("❌ Invalid email or password");
+                document.getElementById('loginPassword').classList.add('error');
+                setTimeout(() => {
+                    document.getElementById('loginPassword').classList.remove('error');
+                }, 500);
+            }
+        }
+
+        // ===== HANDLE FORGOT PASSWORD =====
+        function handleForgotPassword() {
+            const email = document.getElementById('resetEmail').value;
+            
+            if (!email) {
+                showPopup("⚠️ Please enter your email");
+                return;
+            }
+            
+            const user = users.find(u => u.email === email);
+            
+            if (user) {
+                showPopup(`📧 Reset link sent to ${email} (demo: password is "${user.password}")`);
+                setTimeout(() => showLoginModal(), 2000);
+            } else {
+                showPopup("❌ Email not found");
+            }
+        }
+
+        // ===== FILL LOGIN CREDENTIALS =====
+        window.fillLogin = function(email, password) {
+            document.getElementById('loginEmail').value = email;
+            document.getElementById('loginPassword').value = password;
+            showPopup(`📋 Filled: ${email}`);
+        }
+
+        // ===== UPDATE UI FOR LOGGED IN USER =====
+        function updateUIForLoggedInUser(user) {
+            // Change login button to show user name
+            const loginBtn = document.getElementById('loginBtn');
+            loginBtn.innerHTML = `<i class="fas fa-user"></i> ${user.name.split(' ')[0]}`;
+            loginBtn.classList.add('logged-in');
+            
+            // Add logout option
+            const navLinks = document.querySelector('.nav-links');
+            if (!document.getElementById('logoutBtn')) {
+                const logoutBtn = document.createElement('button');
+                logoutBtn.id = 'logoutBtn';
+                logoutBtn.className = 'btn-outline';
+                logoutBtn.innerHTML = '<i class="fas fa-sign-out-alt"></i> Logout';
+                logoutBtn.onclick = handleLogout;
+                navLinks.appendChild(logoutBtn);
+            }
+        }
+
+        // ===== HANDLE LOGOUT =====
+        function handleLogout() {
+            currentUser = null;
+            const loginBtn = document.getElementById('loginBtn');
+            loginBtn.innerHTML = '<i class="fas fa-user"></i> Log in';
+            loginBtn.classList.remove('logged-in');
+            
+            const logoutBtn = document.getElementById('logoutBtn');
+            if (logoutBtn) logoutBtn.remove();
+            
+            showPopup("👋 Logged out successfully");
+        }
+
+        // ===== POPUP FUNCTIONS =====
+        function showPopup(message) {
+            popupMessage.innerText = message;
+            popup.style.display = "flex";
+            setTimeout(() => {
+                popup.style.display = "none";
+            }, 3000);
+        }
+
+        window.closePopup = function() {
+            popup.style.display = "none";
+        }
+
+        // ===== BACKGROUND CHANGER =====
+        window.changeBg = function(color) {
+            document.body.style.background = color;
+            document.body.style.transition = "background 0.5s";
+            showPopup("🎨 Background updated");
+        }
+
+        // ===== EVENT LISTENERS =====
+        loginBtn.onclick = () => showLoginModal();
+        
+        // MODIFIED: Get started buttons now navigate to verify.html
+        startBtn.onclick = () => {
+            window.location.href = 'verify.html';
+        };
+        
+        heroStartBtn.onclick = () => {
+            window.location.href = 'verify.html';
+        };
+
+        exploreBtn.onclick = () => {
+            showPopup("Explore interactive tools 🚀");
+        }
+
+        // Click outside to close modal
+        window.onclick = (e) => {
+            if (e.target === modal) modal.style.display = "none";
+        }
+
+        // ===== INTERACTIVE CARDS =====
+        document.getElementById("card1").addEventListener("click", () => showPopup("📹 200+ video lessons ready"));
+        document.getElementById("card2").addEventListener("click", () => showPopup("👥 12k active learners this month"));
+        document.getElementById("card3").addEventListener("click", () => showPopup("⏰ 24/7 chat support & tools"));
+
+        // ===== INITIAL SETUP =====
+        // Save initial users
+        saveUsers();
+
+        // Show welcome message after load
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                showPopup("✨ Welcome to EduPro! Click 'Get started' to join");
+            }, 1000);
+        });
+    </script>
+    
+    <footer>
+        <p><i class="fas fa-code"></i> interactive login • register • forgot password • user database</p>
+    </footer>
+</body>
+</html>
