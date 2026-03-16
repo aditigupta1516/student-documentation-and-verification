@@ -1,70 +1,67 @@
-# Getting Started with Create React App
+React Login → Get Started → Verify Flow
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+This is a simple React application that demonstrates a user authentication flow with a login/signup page, a Get Started page, and a Verify page. The entire flow is contained in one React project and can be easily extended.
 
-## Available Scripts
+Features
 
-In the project directory, you can run:
+Login Page – Users can log in with email and password.
 
-### `npm start`
+Signup Page – Users can create a new account.
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+Get Started Page – After login/signup, users are redirected here.
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+Verify Page – After clicking “Get Started”, users go to the verification page.
 
-### `npm test`
+Persistent Login – User data is saved in localStorage.
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+Single-page App (SPA) – Uses React Router for routing.
 
-### `npm run build`
+Folder Structure
+src/
+ ├─ index.js         # Entry point
+ ├─ App.js           # Main app and routing
+ ├─ index.css        # Styles
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+All components (Login, Signup, GetStarted, Verify) can be in App.js for simplicity.
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+Installation
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+Clone the repo:
 
-### `npm run eject`
+git clone <your-repo-url>
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+Install dependencies:
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+npm install
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+Start the development server:
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+npm start
 
-## Learn More
+The app will run at http://localhost:3000.
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+Usage
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+Open the app in your browser.
 
-### Code Splitting
+Signup or login.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+After login/signup, you are redirected to the Get Started page.
 
-### Analyzing the Bundle Size
+Click Get Started to go to the Verify page.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+Technologies Used
 
-### Making a Progressive Web App
+React – Frontend library
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+React Router DOM – Routing between pages
 
-### Advanced Configuration
+LocalStorage – To persist user login
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+JavaScript, HTML, CSS – Core web technologies
 
-### Deployment
+Notes
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+This project uses a simple mock authentication (no backend). You can integrate your own API for real login/signup.
 
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+All routing is done in a single React app; no separate pages are needed.
